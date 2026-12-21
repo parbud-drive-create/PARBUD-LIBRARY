@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>Perpustakaan Digital Perbud</title>
+<style>
+:root{--green:#173b35;--green2:#24584e;--cream:#f6f2e9;--gold:#d8b77a;--ink:#20302c;--muted:#687772;--line:#e4e8e3}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#14352f,#286354);color:white;padding:26px max(20px,calc((100% - 1180px)/2)) 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:.08em;font-size:13px;color:#e9d9b7}.hero{max-width:720px;margin:28px 0 12px}.hero h1{font:700 clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:0 0 12px;color:#fff}.hero p{color:#d9e5df;margin:0;max-width:650px}
+button,.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green2);color:#fff;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,.btn:hover{filter:brightness(1.08)}button.secondary,.btn.secondary{background:#e9eee9;color:var(--green)}button.gold{background:var(--gold);color:#24332e}button.danger{background:#a83d35}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.chip{background:#fff;border:1px solid var(--line);color:#465650;border-radius:999px;padding:7px 13px;cursor:pointer}.chip.active{background:var(--green);color:white;border-color:var(--green)}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}.sectionhead h2{font:700 25px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.book{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #183b3010;display:flex;flex-direction:column;min-width:0}
+.cover{height:225px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(145deg,#1d5147,#102e29);position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff30;border-radius:50%;right:-55px;top:35px;box-shadow:0 0 0 18px #ffffff0b,0 0 0 38px #ffffff08}.cover .small{font-size:10px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;z-index:1}.cover strong{font:700 22px/1.15 Georgia,serif;max-width:95%;z-index:1}.cover .bottom{font-size:11px;opacity:.8;z-index:1}.bookbody{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.bookbody h3{font-size:15px;line-height:1.25;margin:0}.bookbody p{font-size:12px;color:var(--muted);margin:0}.bookactions{display:flex;gap:7px;margin-top:auto;padding-top:8px}.bookactions button{font-size:12px;padding:8px 10px;flex:1}
+.empty{padding:42px 20px;text-align:center;background:white;border:1px dashed #ccd7d0;border-radius:14px;color:var(--muted)}
+footer{background:#173b35;color:#dce7e1;padding:22px;text-align:center;font-size:12px}
+.modal{position:fixed;inset:0;background:#071c18bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.panel{background:white;border-radius:16px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0005}.panel h2{font:700 25px Georgia,serif;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#4b5b54}.field input,.field textarea,.field select{font:inherit;padding:10px 11px;border:1px solid #d8e0da;border-radius:9px;width:100%}.field textarea{min-height:78px;resize:vertical}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.reader{position:fixed;inset:0;background:#101b18f2;z-index:20;display:none;flex-direction:column;color:white}.reader.show{display:flex}.readerbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#132b26}.readerbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.readerstage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}.flipwrap{width:min(94vw,1050px);height:min(78vh,720px);display:flex;align-items:center;justify-content:center}.flipbook{width:100%;height:100%}.flipbook .page{background:white;overflow:hidden;display:flex;align-items:center;justify-content:center}.flipbook canvas{width:100%;height:100%;object-fit:contain}.readercontrols{display:flex;align-items:center;justify-content:center;gap:15px;padding:12px}.readercontrols span{font-variant-numeric:tabular-nums}.notice{background:#fff8e8;border:1px solid #ead8a9;color:#5d4c28;padding:12px 14px;border-radius:10px;font-size:13px;margin:0 0 18px}
+@media(max-width:600px){header{padding:20px}.top{align-items:flex-start}.top .btn{font-size:12px;padding:8px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:190px;padding:13px}.cover strong{font-size:18px}.bookbody{padding:10px}.bookactions{flex-direction:column}.readerbar{flex-wrap:wrap}.readerbar strong{flex-basis:65%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">PERBUD · DIGITAL PUBLISHING</div><button class="gold" id="adminOpen">＋ Kelola Koleksi</button></div>
+ <div class="hero"><h1>Perpustakaan Digital Perbud</h1><p>Ruang baca dan publikasi digital Program Studi Pariwisata Budaya dan Keagamaan. Menjelajahi pengetahuan, merawat warisan budaya, dan mengembangkan pariwisata yang bertanggung jawab.</p></div>
+</header>
+<main>
+ <div class="notice"><b>Informasi pengelolaan:</b> Versi awal ini berjalan tanpa biaya layanan dan menyimpan koleksi yang diunggah pada perangkat/browser administrator. Agar semua pengunjung melihat koleksi yang sama, tautkan PDF publik atau lakukan pembaruan data pada berkas situs sebelum dipublikasikan.</div>
+ <div class="toolbar"><input class="search" id="search" placeholder="Cari judul, penulis, atau kata kunci…"><button class="secondary" id="reset">Reset</button></div>
+ <div class="filters" id="filters"></div>
+ <div class="sectionhead"><div><h2>Koleksi Pilihan</h2><div class="muted" id="count">Memuat koleksi…</div></div><div class="muted">Baca · Jelajahi · Bagikan</div></div>
+ <div class="grid" id="books"></div>
+</main>
+<footer>© <span id="year"></span> Perpustakaan Digital Perbud · Program Studi Pariwisata Budaya dan Keagamaan</footer>
+
+<div class="modal" id="adminModal"><div class="panel">
+ <h2>Kelola koleksi digital</h2>
+ <p class="muted">Tambahkan buku dari berkas PDF atau tautan PDF publik. Data unggahan tersimpan di browser ini.</p>
+ <form id="bookForm"><div class="formgrid">
+  <div class="field"><label>Judul buku *</label><input id="title" required placeholder="Judul publikasi"></div>
+  <div class="field"><label>Penulis / editor</label><input id="author" placeholder="Nama penulis"></div>
+  <div class="field"><label>Kategori</label><select id="category"><option>Buku</option><option>Book Chapter</option><option>Modul Pembelajaran</option><option>Jurnal dan Prosiding</option><option>Penelitian</option><option>Pedoman</option><option>Lainnya</option></select></div>
+  <div class="field"><label>Tahun terbit</label><input id="yearpub" type="number" min="1900" max="2100" placeholder="2026"></div>
+  <div class="field full"><label>Deskripsi singkat</label><textarea id="description" placeholder="Ringkasan isi publikasi"></textarea></div>
+  <div class="field full"><label>Unggah PDF (opsional)</label><input id="pdfFile" type="file" accept="application/pdf"></div>
+  <div class="field full"><label>Atau URL PDF publik (opsional)</label><input id="pdfUrl" type="url" placeholder="https://…/dokumen.pdf"></div>
+  <div class="field full"><label>Warna sampul</label><select id="coverColor"><option value="green">Hijau akademik</option><option value="blue">Biru</option><option value="maroon">Marun</option><option value="brown">Cokelat</option><option value="purple">Ungu</option></select></div>
+ </div><div class="modalactions"><button type="button" class="secondary" id="adminClose">Batal</button><button type="submit">Simpan koleksi</button></div></form>
+ <div class="modalactions" style="justify-content:space-between;border-top:1px solid #e4e8e3;padding-top:14px"><button class="danger" id="clearLocal" type="button">Hapus koleksi lokal</button><button class="secondary" id="exportData" type="button">Ekspor data katalog</button></div>
+</div></div>
+
+<div class="reader" id="reader">
+ <div class="readerbar"><button class="secondary" id="readerClose">← Kembali</button><strong id="readerTitle">Pembaca buku</strong><a id="openPdf" class="btn gold" target="_blank" rel="noopener">Buka PDF</a></div>
+ <div class="readerstage"><div class="flipwrap"><div id="flipbook" class="flipbook"></div></div></div>
+ <div class="readercontrols"><button id="prevPage" class="secondary">‹ Sebelumnya</button><span id="pageLabel">Halaman 1</span><button id="nextPage">Berikutnya ›</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+const DB_NAME='perbud-digital-library', STORE='books';
+let db, books=[], activeCategory='Semua', pageFlip=null, currentPdfUrl=null;
+const $=id=>document.getElementById(id);
+const colors={green:'linear-gradient(145deg,#286354,#102e29)',blue:'linear-gradient(145deg,#315b80,#182e48)',maroon:'linear-gradient(145deg,#803d4c,#3c202c)',brown:'linear-gradient(145deg,#8b6847,#3d3025)',purple:'linear-gradient(145deg,#68518b,#302344)'};
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function dbAll(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbPut(v){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function dbClear(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).clear();r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+const seed=[
+{id:'sample1',title:'Pariwisata Budaya dan Keberlanjutan',author:'Koleksi contoh Perbud',category:'Buku',year:'2026',description:'Contoh entri katalog. Ganti dengan publikasi resmi program studi.',color:'green',url:''},
+{id:'sample2',title:'Tri Hita Karana dalam Pariwisata',author:'Koleksi contoh Perbud',category:'Modul Pembelajaran',year:'2026',description:'Contoh bahan ajar mengenai hubungan manusia, alam, dan dimensi spiritual.',color:'blue',url:''},
+{id:'sample3',title:'Warisan Budaya sebagai Daya Tarik Wisata',author:'Koleksi contoh Perbud',category:'Book Chapter',year:'2026',description:'Contoh publikasi tentang living heritage dan pengembangan destinasi.',color:'maroon',url:''},
+{id:'sample4',title:'Pedoman Perilaku Wisatawan di Kawasan Suci',author:'Koleksi contoh Perbud',category:'Pedoman',year:'2026',description:'Contoh pedoman untuk mendukung kunjungan yang beretika dan bertanggung jawab.',color:'brown',url:''}
+];
+async function load(){db=await openDB();const saved=await dbAll();books=saved.length?saved:seed;render()}
+function render(){
+ const q=$('search').value.toLowerCase().trim();
+ const cats=['Semua',...new Set(books.map(b=>b.category||'Lainnya'))];
+ $('filters').innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+ $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;render()});
+ const shown=books.filter(b=>(activeCategory==='Semua'||b.category===activeCategory)&&[b.title,b.author,b.description,b.category].join(' ').toLowerCase().includes(q));
+ $('count').textContent=`${shown.length} publikasi · ${books.length} koleksi`;
+ $('books').innerHTML=shown.length?shown.map(b=>`<article class="book"><div class="cover" style="background:${colors[b.color]||colors.green}"><span class="small">PERBUD · ${esc(b.category||'PUBLIKASI')}</span><strong>${esc(b.title)}</strong><span class="bottom">${esc(b.author||'Program Studi Pariwisata Budaya dan Keagamaan')} · ${esc(b.year||'')}</span></div><div class="bookbody"><h3>${esc(b.title)}</h3><p>${esc(b.author||'Penulis tidak dicantumkan')} · ${esc(b.year||'')}</p><p>${esc(b.description||'')}</p><div class="bookactions"><button data-read="${esc(b.id)}">Baca buku</button><button class="secondary" data-share="${esc(b.id)}">Bagikan</button></div></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada publikasi yang cocok. Coba kata kunci lain atau ubah kategori.</div>';
+ $('books').querySelectorAll('[data-read]').forEach(x=>x.onclick=()=>readBook(x.dataset.read));
+ $('books').querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>shareBook(x.dataset.share));
+}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showAdmin(){ $('adminModal').classList.add('show') }
+function hideAdmin(){ $('adminModal').classList.remove('show') }
+$('adminOpen').onclick=showAdmin;$('adminClose').onclick=hideAdmin;
+$('search').oninput=render;$('reset').onclick=()=>{$('search').value='';activeCategory='Semua';render()};
+$('year').textContent=new Date().getFullYear();
+$('bookForm').onsubmit=async e=>{
+ e.preventDefault();const file=$('pdfFile').files[0],url=$('pdfUrl').value.trim();
+ if(!file&&!url){alert('Pilih berkas PDF atau masukkan URL PDF publik.');return}
+ if(file&&file.type!=='application/pdf'){alert('Berkas harus berupa PDF.');return}
+ const b={id:'b'+Date.now(),title:$('title').value.trim(),author:$('author').value.trim(),category:$('category').value,year:$('yearpub').value,description:$('description').value.trim(),color:$('coverColor').value,url,blob:file||null};
+ try{await dbPut(b);books=await dbAll();$('bookForm').reset();hideAdmin();render();alert('Koleksi tersimpan pada browser ini.')}catch(err){alert('Gagal menyimpan. Ukuran PDF mungkin melebihi kapasitas penyimpanan browser.')}
+};
+$('clearLocal').onclick=async()=>{if(confirm('Hapus semua koleksi yang tersimpan di browser ini?')){await dbClear();books=seed;render();alert('Koleksi lokal dihapus. Entri contoh ditampilkan kembali.')}};
+$('exportData').onclick=()=>{const data=books.map(({blob,...b})=>({...b,blob:undefined}));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='katalog-perbud.json';a.click();URL.revokeObjectURL(a.href)};
+async function shareBook(id){const b=books.find(x=>x.id===id);let target=b.url;if(!target&&b.blob){alert('PDF ini tersimpan lokal di browser admin dan belum memiliki tautan publik. Gunakan URL PDF publik agar dapat dibagikan ke pengunjung lain.');return}if(!target){alert('Entri contoh belum memiliki PDF. Tambahkan URL PDF melalui menu Kelola Koleksi.');return}try{await navigator.clipboard.writeText(target);alert('Tautan PDF disalin. Bagikan tautan tersebut kepada pembaca.')}catch{prompt('Salin tautan PDF:',target)}}
+async function readBook(id){
+ const b=books.find(x=>x.id===id);if(!b)return;
+ $('readerTitle').textContent=b.title;$('reader').classList.add('show');$('flipbook').innerHTML='';$('pageLabel').textContent='Memuat dokumen…';
+ let url=b.blob?URL.createObjectURL(b.blob):b.url;currentPdfUrl=url;$('openPdf').href=url;
+ if(!url){$('flipbook').innerHTML='<div style="color:#24332e;background:white;padding:30px;text-align:center">Ini entri contoh katalog. Admin perlu menambahkan PDF agar buku dapat dibaca.</div>';$('pageLabel').textContent='Belum ada PDF';return}
+ if(!window.pdfjsLib||!window.St||!window.St.PageFlip){$('flipbook').innerHTML='<iframe title="PDF" src="'+esc(url)+'" style="width:100%;height:100%;border:0;background:white"></iframe>';$('pageLabel').textContent='Pembaca PDF';return}
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument(url).promise;const host=$('flipbook');host.innerHTML='';
+  const width= Math.min(520,Math.max(300,Math.floor(window.innerWidth*.43))),height=Math.min(690,Math.max(420,Math.floor(window.innerHeight*.76)));
+  const canvases=[];
+  for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const vp=page.getViewport({scale:1});const scale=Math.min((width-24)/vp.width,(height-24)/vp.height);const v=page.getViewport({scale});const c=document.createElement('canvas');c.width=v.width*2;c.height=v.height*2;const ctx=c.getContext('2d');await page.render({canvasContext:ctx,viewport:page.getViewport({scale:scale*2})}).promise;canvases.push(c)}
+  pageFlip=new St.PageFlip(host,{width,height,size:'stretch',minWidth:280,maxWidth:width,minHeight:380,maxHeight:height,showCover:true,drawShadow:true, flippingTime:650});
+  const pages=canvases.map(c=>{const d=document.createElement('div');d.className='page';const x=document.createElement('canvas');x.width=c.width;x.height=c.height;x.getContext('2d').drawImage(c,0,0);d.appendChild(x);return d});
+  pageFlip.loadFromHTML(pages);pageFlip.on('flip',e=>$('pageLabel').textContent=`Halaman ${e.data+1} / ${pdf.numPages}`);$('pageLabel').textContent=`Halaman 1 / ${pdf.numPages}`;
+ }catch(err){$('flipbook').innerHTML='<iframe title="PDF" src="'+esc(url)+'" style="width:100%;height:100%;border:0;background:white"></iframe>';$('pageLabel').textContent='Mode pembaca PDF';}
+}
+$('readerClose').onclick=()=>{$('reader').classList.remove('show');$('flipbook').innerHTML='';if(currentPdfUrl&&currentPdfUrl.startsWith('blob:'))URL.revokeObjectURL(currentPdfUrl);pageFlip=null};
+$('prevPage').onclick=()=>pageFlip&&pageFlip.flipPrev();$('nextPage').onclick=()=>pageFlip&&pageFlip.flipNext();
+load().catch(e=>{console.error(e);$('count').textContent='Browser tidak mendukung penyimpanan lokal.'});
+</script>
+</body></html>
